@@ -1,8 +1,8 @@
 Name:           efivar
-Version:        36
-Release:        1%{?dist}
+Version:        37
+Release:        4%{?dist}
 Summary:        Tools to manage UEFI variables
-License:        LGPLv2.1
+License:        LGPL-2.1
 URL:            https://github.com/rhboot/efivar
 Requires:       %{name}-libs = %{version}-%{release}
 ExclusiveArch:  %{ix86} x86_64 aarch64 %{arm}
@@ -11,45 +11,71 @@ BuildRequires:  popt-devel git glibc-static libabigail
 # please don't fix this to reflect github's incomprehensible url that goes
 # to a different tarball.
 Source0:        https://github.com/rhboot/efivar/archive/efivar-%{version}.tar.bz2
-Patch0001: 0001-Move-the-syntastic-file-I-use-out-of-the-repo.patch
-Patch0002: 0002-Move-verbosity-headers-to-be-public.patch
-Patch0003: 0003-Pacify-some-coverity-nits.patch
-Patch0004: 0004-efivar-Fix-some-types-in-L-behavior-to-pacify-coveri.patch
-Patch0005: 0005-Promote-_make_hd_dn-to-make_hd_dn-and-get-rid-of-the.patch
-Patch0006: 0006-Try-to-convince-covscan-that-sysfs_read_file-doesn-t.patch
-Patch0007: 0007-Make-efidp_make_file-have-even-more-better-input-con.patch
-Patch0008: 0008-Make-path-helpers.c-also-import-fix_coverity.h.patch
-Patch0009: 0009-Fix-a-makeguids-building-problem-with-generics.h.patch
-Patch0010: 0010-Improve-ACPI-device-path-formatting.patch
-Patch0011: 0011-Give-linux-s-parse-functions-the-unmodified-device-l.patch
-Patch0012: 0012-Move-ACPI-ID-parsing-to-a-shared-location.patch
-Patch0013: 0013-Make-a-platform-ACPI-root-parser-separate-from-PCI-r.patch
-Patch0014: 0014-Make-a-way-to-say-e-3-isn-t-viable-for-a-kind-of-dev.patch
-Patch0015: 0015-Make-a-linux-device-root-for-SOC-devices-that-use-FD.patch
-Patch0016: 0016-If-we-can-t-parse-part-of-the-device-link-skip-it-an.patch
-Patch0017: 0017-Pacify-clang-analyzer-just-a-little.patch
-Patch0018: 0018-Try-even-harder-to-convince-coverity-that-get_file-i.patch
-Patch0019: 0019-Make-the-debug-code-less-intrusive.patch
-Patch0020: 0020-efiboot-Make-the-device-node-skipping-code-pass-cove.patch
-Patch0021: 0021-efiboot-don-t-error-on-unknown-type-with-DEV_ABBREV_.patch
-Patch0022: 0022-efiboot-fix-a-bad-error-check.patch
-Patch0023: 0023-efiboot-parse_scsi_link-fix-the-offset-searching-for.patch
-Patch0024: 0024-Coverity-still-doesn-t-believe-in-error-codes.patch
-Patch0025: 0025-Don-t-require-NVME-to-have-an-EUI.patch
-Patch0026: 0026-makeguids-initialize-memory.patch
-Patch0027: 0027-emmc_parser-add-emmc_parser.patch
-Patch0028: 0028-abignore-work-around-an-abidw-bug.patch
-Patch0029: 0029-Update-abidw-for-newer-tools.patch
-Patch0030: 0030-linux-emmc-update-for-internal-API-breakage.patch
-Patch0031: 0031-Fix-another-buggy-fake-acpi-pci-root-driver.patch
-Patch0032: 0032-Fix-dev-probes-intialization-test.patch
-Patch0033: 0033-Deal-with-devices-that-don-t-have-a-device-link-in-s.patch
-Patch0034: 0034-Handle-partition-name-parsing-and-formatting-for-par.patch
-Patch0035: 0035-Fix-partition-number-detection-when-it-s-not-provide.patch
-Patch0036: 0036-dp-acpi-fix-HID-vs-HID_EX-formatting-bug.patch
-Patch0037: 0037-Support-decoding-ACPI-Generic-Container-and-Embedded.patch
-Patch0038: 0038-pci-root-actually-create-the-device-path-node.patch
-Patch0039: 0039-sas-handle-port-expanders-at-all.patch
+Patch0001: 0001-util.h-add-unlikely-and-likely-macros.patch
+Patch0002: 0002-dp.h-make-format_guid-handle-misaligned-guid-pointer.patch
+Patch0003: 0003-linux-pci-root-remove-an-unused-assignment.patch
+Patch0004: 0004-Fix-all-the-places-Werror-address-of-packed-member-c.patch
+Patch0005: 0005-Get-rid-of-the-arrows-in-our-debug-messages.patch
+Patch0006: 0006-Define-strdupa-if-it-is-not-defined.patch
+Patch0007: 0007-Android-inital-porting-of-libefivar.patch
+Patch0008: 0008-Remove-an-unused-function.patch
+Patch0009: 0009-Fix-another-error-of-Werror-address-of-packed-member.patch
+Patch0010: 0010-ucs2.h-remove-unused-variable.patch
+Patch0011: 0011-ucs2.h-fix-logic-that-checks-for-UCS-2-string-termin.patch
+Patch0012: 0012-dp-message-fix-efidp_ipv4_addr-fields-assignment.patch
+Patch0013: 0013-Always-refer-to-MBR-and-GPT-fixed-values-as-magic-no.patch
+Patch0014: 0014-Add-more-hexdump-logging-functions.patch
+Patch0015: 0015-Add-efi_error_pop-and-pop-some-errors-sometimes.patch
+Patch0016: 0016-Always-log-to-a-memfd-regardless-of-loglevel.patch
+Patch0017: 0017-Always-initialize-any-variable-we-use-with-sscanf-s-.patch
+Patch0018: 0018-Add-efi_get_libefivar_version-and-efi_get_libefiboot.patch
+Patch0019: 0019-Fix-dbglog_seek-to-update-the-offset.patch
+Patch0020: 0020-Update-efivar-37-.abixml-for-new-libabigail-version.patch
+Patch0021: 0021-Fix-up-efi_guid_cmp-s-alignment-problem-a-different-.patch
+Patch0022: 0022-Fix-dbglog_write-to-always-return-the-status-of-writ.patch
+Patch0023: 0023-Do-a-better-job-of-making-sure-DLIBEFIVAR_VERSION-ha.patch
+Patch0024: 0024-efi_stash_loglevel_-efi_set_loglevel.patch
+Patch0025: 0025-guids-add-grub-guid-for-grubenv.patch
+Patch0026: 0026-gcc.specs-add-grecord-gcc-switches.patch
+Patch0027: 0027-Makefile-don-t-echo-our-deps-submake-invocation.patch
+Patch0028: 0028-Make-Add-some-more-stuff-to-the-toplevel-clean.patch
+Patch0029: 0029-Make-scan-build-rules-slightly-more-intuitive.patch
+Patch0030: 0030-Local-header-whitespace-cleanup.patch
+Patch0031: 0031-Exported-header-whitespace-cleanup.patch
+Patch0032: 0032-Main-code-whitespace-cleanup.patch
+Patch0033: 0033-efivar-rework-usage.patch
+Patch0034: 0034-Try-to-deal-with-some-signof-char-signof-uint8_t-mad.patch
+Patch0035: 0035-ucs2-document-things-a-little-better.patch
+Patch0036: 0036-util.h-implement-add-mul-sub-for-more-integer-types.patch
+Patch0037: 0037-Implement-efivar-export-foo.var.patch
+Patch0038: 0038-Add-some-test-cases-for-efivar-export-import.patch
+Patch0039: 0039-Fix-a-case-clang-analyzer-found-where-we-may-try-to-.patch
+Patch0040: 0040-Make-sure-makeguids-helper-is-compiled-for-the-host-.patch
+Patch0041: 0041-Makefile-sort-wildcard-output-for-reproducibility.patch
+Patch0042: 0042-guids.txt-correct-sentinal-typo.patch
+Patch0043: 0043-update-manpage-for-efivar-such-that-it-reflects-the-.patch
+Patch0044: 0044-Fix-some-32-bit-size_t-format-specifier-errors.patch
+Patch0045: 0045-Make-the-top-level-makefile-not-parallelize.patch
+Patch0046: 0046-guids-add-auto_created_boot_option.patch
+Patch0047: 0047-Move-our-infrastructure-makefiles-out-of-the-topdir.patch
+Patch0048: 0048-Make-CC_FOR_BUILD-and-CCLD_FOR_BUILD-override-HOSTCC.patch
+Patch0049: 0049-Rework-some-makefile-bits-to-make-overriding-some-op.patch
+Patch0050: 0050-Make-add-Wno-missing-field-initializers.patch
+Patch0051: 0051-debug-don-t-write-newlines-to-memfd.patch
+Patch0052: 0052-sysfs-parsing-add-some-more-debugging-output.patch
+Patch0053: 0053-gitignore-ignore-.strace.patch
+Patch0054: 0054-Improve-consistency-of-debug-prints.patch
+Patch0055: 0055-Fix-the-error-path-in-set_disk_and_part_name.patch
+Patch0056: 0056-Try-even-harder-to-find-disk-device-symlinks-in-sysf.patch
+Patch0057: 0057-Handle-sys-devices-virtual-nvme-fabrics-nvme-subsyst.patch
+Patch0058: 0058-sysfs-parsers-make-all-the-sys-block-link-parsers-wo.patch
+Patch0059: 0059-Put-some-EFI-device-paths-into-the-debug-log.patch
+Patch0060: 0060-Update-abixml.patch
+Patch0061: 0061-Update-abixml-files-and-work-around-some-inconsequen.patch
+Patch0062: 0062-Don-t-use-march-native-on-ia64.patch
+Patch0063: 0063-Work-around-autoconf-existing-in-the-world.patch
+Patch0064: 0064-Fix-efivar-w-and-efivar-a.patch
+Patch0065: 0065-Fix-variable-sz-uninitialized-error.patch
 
 %description
 efivar provides a simple command line interface to the UEFI variable facility.
@@ -111,6 +137,22 @@ make libdir=%{_libdir} bindir=%{_bindir} CFLAGS="$RPM_OPT_FLAGS -flto" LDFLAGS="
 %{_libdir}/*.so.*
 
 %changelog
+* Tue Jul 14 2020 Javier Martinez Canillas <javierm@redhat.com> - 37-4
+- Fix efivar "-w" and "-a" options that broke due the rebase
+  Related: rhbz#1755645
+
+* Tue Jul 14 2020 Javier Martinez Canillas <javierm@redhat.com> - 37-3
+- Fix uninitialized variable found by covscan
+  Related: rhbz#1755645
+
+* Mon Jul 13 2020 Javier Martinez Canillas <javierm@redhat.com> - 37-2
+- Change License field to LGPL-2.1 to prevent rpminspect test to fail
+  Related: rhbz#1755645
+
+* Thu Jul 02 2020 Javier Martinez Canillas <javierm@redhat.com> - 37-1
+- Update to efivar 37 and some changes to support NVMe over FC
+  Resolves: rhbz#1755645
+
 * Tue Oct 02 2018 Peter Jones <pjones@redhat.com> - 36-1
 - Update to efivar 36 (and some change)
   Resolves: rhbz#1635019
