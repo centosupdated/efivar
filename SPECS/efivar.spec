@@ -1,29 +1,23 @@
 Name:           efivar
-Version:        37
-Release:        17%{?dist}
+Version:        38
+Release:        2%{?dist}
 Summary:        Tools to manage UEFI variables
-License:        LGPL-2.1
+License:        LGPLv2
 URL:            https://github.com/rhboot/efivar
 Requires:       %{name}-libs = %{version}-%{release}
 ExclusiveArch:  %{efi}
 
 BuildRequires:  gcc
 BuildRequires:  efi-srpm-macros git glibc-static libabigail
-BuildRequires: make
+BuildRequires:  make
+BuildRequires:  git
 # please don't fix this to reflect github's incomprehensible url that goes
 # to a different tarball.
 Source0:        https://github.com/rhboot/efivar/releases/download/%{version}/efivar-%{version}.tar.bz2
 Source1:        efivar.patches
 
+# include patches
 %include %{SOURCE1}
-
-# Source1 patches reflect a git snapshot, this is a separate fix on top
-# with a gap in between
-Patch100:       0001-Fix-sys-block-sysfs-parsing-for-eMMC-s.patch
-# Fix XML ABI dumps that were generated with a faulty GCC and missed the
-# variadic arguments when building without LTO, bug #1863475,
-# <https://github.com/rhboot/efivar/issues/165>
-Patch101:       0001-Fix-abidw-output-for-missing-variadic-arguments.patch
 
 %description
 efivar provides a simple command line interface to the UEFI variable facility.
@@ -57,6 +51,11 @@ git config --unset user.name
 # incompatible with LTO.  Disable LTO
 %define _lto_cflags %{nil}
 
+# mandoc isn't packaged in RHEL, so do... this.
+for f in efisecdb.1; do
+    cp docs/"$f".mdoc docs/"$f"
+done
+
 make LIBDIR=%{_libdir} BINDIR=%{_bindir} CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
 
 %install
@@ -75,6 +74,7 @@ make abicheck
 %license COPYING
 %doc README.md
 %{_bindir}/efivar
+%{_bindir}/efisecdb
 %exclude %{_bindir}/efivar-static
 %{_mandir}/man1/*
 
@@ -88,12 +88,20 @@ make abicheck
 %{_libdir}/*.so.*
 
 %changelog
-* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com>
-- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
+* Wed Feb 02 2022 Robbie Harwood <rharwood@redhat.com> - 38-2
+- Bump to re-run tests; no code changes
+- Resolves: #2024374
 
-* Thu Apr 15 2021 Mohan Boddu <mboddu@redhat.com>
-- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+* Tue Feb 01 2022 Robbie Harwood <rharwood@redhat.com> - 38-1
+- New upstream release (38)
+- Resolves: #2024374
+
+* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Thu Jun 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 37-16
+- Enable Intel Control-flow Enforcement Technology (CET)
+  Resolves: rhbz#1808811
 
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
